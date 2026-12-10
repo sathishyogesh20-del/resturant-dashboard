@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon --watch src src/index.js",
