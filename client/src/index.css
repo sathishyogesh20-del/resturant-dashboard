@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface: #ffffff;
+    --surface-muted: #f5f2ec;
+  }
+
+  .dark {
+    --surface: #1c1a17;
+    --surface-muted: #26231f;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    border: 1px solid #d4d4d8 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}

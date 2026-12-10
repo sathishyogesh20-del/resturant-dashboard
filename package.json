@@ -1,0 +1,15 @@
+{
+  "name": "restaurant-ordering-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack real-time restaurant ordering dashboard with customer table ordering, live kitchen tracking, invoicing, and admin portal.",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c yellow,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
