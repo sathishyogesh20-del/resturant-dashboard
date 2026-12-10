@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: restaurant-ordering-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: DB_PATH
+        value: /data/restaurant.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false
+    disk:
+      name: restaurant-data
+      mountPath: /data
+      sizeGB: 1
