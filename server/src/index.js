@@ -7,7 +7,8 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { env } from './config/env.js';
-import { initDatabase } from './db/index.js';
+import { initDatabase, pool } from './db/index.js';
+import { h } from './utils/asyncHandler.js';
 import { initSocket } from './sockets/index.js';
 import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
@@ -15,7 +16,13 @@ import adminRoutes from './routes/admin.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-initDatabase();
+try {
+  await initDatabase();
+  console.log('[DB] PostgreSQL connected and schema ready.');
+} catch (err) {
+  console.error('[DB] Could not connect/initialise PostgreSQL:', err.message);
+  process.exit(1);
+}
 
 const app = express();
 app.set('trust proxy', 1);
@@ -37,12 +44,23 @@ app.use(
 app.use(cookieParser());
 app.use(express.json({ limit: '2mb' }));
 
-// Uploaded dish images
-const uploadsDir = path.resolve(__dirname, '../uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-app.use('/uploads', express.static(uploadsDir));
+// Uploaded dish images are stored in PostgreSQL (permanent), not on disk
+app.get(
+  '/uploads/:name',
+  h(async (req, res) => {
+    const { rows } = await pool.query('SELECT mime, data FROM uploaded_images WHERE id = $1', [
+      req.params.name,
+    ]);
+    if (!rows[0]) return res.status(404).end();
+    res.set({
+      'Content-Type': rows[0].mime,
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+      'X-Content-Type-Options': 'nosniff',
+    });
+    return res.send(rows[0].data);
+  })
+);
 
 // API routes
 app.use('/api', publicRoutes);

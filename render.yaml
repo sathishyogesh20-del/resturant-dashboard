@@ -11,13 +11,10 @@ services:
         value: production
       - key: NODE_VERSION
         value: 22.13.0
-      - key: DB_PATH
-        value: /data/restaurant.db
+      # Hosted PostgreSQL (e.g. Supabase "Session pooler" URI). Permanent storage.
+      - key: DATABASE_URL
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_ORIGIN
         sync: false
-    disk:
-      name: restaurant-data
-      mountPath: /data
-      sizeGB: 1

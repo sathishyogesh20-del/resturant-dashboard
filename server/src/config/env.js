@@ -13,8 +13,7 @@ export const env = {
   port: Number(process.env.PORT) || 4000,
   jwtSecret: process.env.JWT_SECRET || 'dev-fallback-change-in-production',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
-  dbPath: process.env.DB_PATH
-    ? path.resolve(__dirname, '../..', process.env.DB_PATH)
-    : path.resolve(__dirname, '../../data/restaurant.db'),
+  // Hosted PostgreSQL (Supabase / Neon / Render Postgres ...). Permanent storage.
+  databaseUrl: process.env.DATABASE_URL || '',
   nodeEnv: process.env.NODE_ENV || 'development',
 };

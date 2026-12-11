@@ -1,6 +1,6 @@
 # Restaurant Ordering Dashboard
 
-A full-stack, real-time restaurant table ordering and kitchen management web application for a 10-table restaurant. Built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **SQLite (`node:sqlite`)**, and **Socket.IO**.
+A full-stack, real-time restaurant table ordering and kitchen management web application for a 10-table restaurant. Built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **PostgreSQL (hosted, e.g. Supabase)**, and **Socket.IO**.
 
 ---
 
@@ -33,7 +33,7 @@ A full-stack, real-time restaurant table ordering and kitchen management web app
 │   ├── uploads/              # Uploaded dish images
 │   └── src/
 │       ├── config/env.js
-│       ├── db/index.js       # SQLite schema, migrations, and initial seed data
+│       ├── db/index.js       # PostgreSQL pool + startup init (schema.sql, seedData.js)
 │       ├── middleware/       # JWT auth cookie & login rate limiting
 │       ├── routes/           # Public customer API & protected admin API
 │       ├── services/         # Shared query & formatting helpers
@@ -57,7 +57,8 @@ A full-stack, real-time restaurant table ordering and kitchen management web app
 ## Setup & Running Locally
 
 ### Prerequisites
-- **Node.js 22+** (built and verified on Node.js v24 with native `node:sqlite`)
+- **Node.js 22+**
+- A **PostgreSQL** database (free: Supabase). Put its connection string in `DATABASE_URL`
 - **npm**
 
 ### 1. Environment Variables
@@ -67,7 +68,7 @@ Copy `.env.example` to `.env` in the project root (a `.env` file is already prec
 PORT=4000
 JWT_SECRET=change-this-to-a-long-random-secret-string-in-production
 CLIENT_ORIGIN=http://localhost:5173
-DB_PATH=./data/restaurant.db
+DATABASE_URL=postgresql://postgres.PROJECTREF:YOUR_DB_PASSWORD@aws-0-REGION.pooler.supabase.com:5432/postgres
 NODE_ENV=development
 ```
 
@@ -102,14 +103,14 @@ NODE_ENV=production npm start
 
 1. Open `http://localhost:5173/admin` (note: `/admin` is intentionally not linked from the customer UI).
 2. On first run, you will see **"Set your secret admin passcode"**.
-3. Enter a passcode of **at least 6 characters**, confirm it, and submit. Only the bcrypt hash is stored in SQLite.
+3. Enter a passcode of **at least 6 characters**, confirm it, and submit. Only the bcrypt hash is stored in PostgreSQL.
 4. To change the passcode later, log in to `/admin`, open the **Settings & QR** tab, and use the **Change Admin Passcode** form (requires your current passcode).
 
 ---
 
 ## Default Seeded Data
 
-On initial startup, the SQLite database automatically seeds:
+On initial startup, the PostgreSQL database automatically creates its tables and seeds (only once, data is never reset):
 - **10 Tables**: `Table 1` through `Table 10` (`available`).
 - **Default Settings**: Restaurant name `"Saffron & Hearth Bistro"`, tax `5%`, currency `"$"`.
 - **14 Menu Items across 4 Categories**:
