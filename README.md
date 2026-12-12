@@ -1,4 +1,4 @@
-# Restaurant Ordering Dashboard
+# Restaurant Ordering Dashboard by yogesh
 
 A full-stack, real-time restaurant table ordering and kitchen management web application for a 10-table restaurant. Built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **PostgreSQL (hosted, e.g. Supabase)**, and **Socket.IO**.
 
